@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>project</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+  </head>
+  <body>
+    <header class="bg-white shadow-sm py-3">
+      <div
+        class="container d-flex flex-wrap justify-content-between align-items-center gap-3"
+      >
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="logo rounded-circle d-flex align-items-center justify-content-center text-white fs-4 shadow"
+          >
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div>
+            <h1 class="h3 fw-bold mb-0">What's For Dinner</h1>
+            <p class="mb-0 text-secondary">Your daily meal inspiration</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-4 nav-icon">
+          <button
+            class="btn p-0 fs-4 position-relative"
+            id="btnSaved"
+            aria-label="Saved recipes"
+          >
+            <i class="fa-solid fa-bookmark"></i>
+            <span
+              id="savedCount"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none"
+              >0</span
+            >
+          </button>
+          <button class="btn p-0 fs-4" id="btnHistory" aria-label="History">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </button>
+          <button class="btn p-0 fs-4" id="btnSettings" aria-label="Settings">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <div
+            class="avatar rounded-circle d-flex align-items-center justify-content-center text-white fs-5"
+          >
+            <img class="img-nav" src="./img/avatar-nav.jpg" alt="avatar" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container py-4 py-lg-5">
+      <div class="card recipe-card overflow-auto vh-100 border-0 shadow">
+        <div class="row g-0">
+          <div class="col-lg-5 recipe-img position-relative" id="recipeImg">
+            <span
+              class="position-absolute top-0 start-0 m-4 bg-white rounded-pill px-3 py-2 shadow-sm"
+            >
+              <i class="fa-solid fa-star text-warning me-1"></i
+              ><strong class="text-dark me-1" id="rating"></strong
+              ><small id="reviews"></small>
+              <img
+                class="backgroundImage object-fit-cover h-full"
+                id="img"
+                src=""
+                alt=""
+                srcset=""
+              />
+            </span>
+          </div>
+
+          <div class="col-lg-7 p-4 p-md-5">
+            <span
+              class="badge rounded-pill px-3 py-2 me-2"
+              id="difficulty"
+            ></span>
+            <span
+              class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2"
+              id="cuisine"
+            ></span>
+
+            <div
+              class="d-flex justify-content-between align-items-start gap-3 mt-3"
+            >
+              <div>
+                <h2 class="display-6 fw-bold" id="title"></h2>
+                <p class="fs-5" id="desc"></p>
+              </div>
+              <div class="d-flex gap-2">
+                <button
+                  class="btn btn-soft fs-5"
+                  id="btnSave"
+                  aria-label="Save"
+                >
+                  <i class="fa-solid fa-bookmark"></i>
+                </button>
+                <button
+                  class="btn btn-soft fs-5"
+                  id="btnShare"
+                  aria-label="Share"
+                >
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+              </div>
+            </div>
+
+            <ul class="nav justify-content-between border-bottom my-4">
+              <li class="nav-item">
+                <button
+                  class="nav-link active px-3"
+                  data-bs-toggle="tab"
+                  data-bs-target="#t-ing"
+                >
+                  <i class="fa-solid fa-list-check me-2"></i>Ingredients
+                </button>
+              </li>
+              <li class="nav-item">
+                <button
+                  class="nav-link px-3"
+                  data-bs-toggle="tab"
+                  data-bs-target="#t-ins"
+                >
+                  <i class="fa-solid fa-book-open me-2"></i>Instructions
+                </button>
+              </li>
+              <li class="nav-item">
+                <button
+                  class="nav-link px-3"
+                  data-bs-toggle="tab"
+                  data-bs-target="#t-nut"
+                >
+                  <i class="fa-solid fa-chart-pie me-2"></i>Nutrition
+                </button>
+              </li>
+              <li class="nav-item">
+                <button
+                  class="nav-link px-3"
+                  data-bs-toggle="tab"
+                  data-bs-target="#t-tip"
+                >
+                  <i class="fa-solid fa-lightbulb me-2"></i>Chef's Tips
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content p-4 overflow-auto">
+              <div class="tab-pane fade  panel show active" id="t-ing">
+                <ol class="num-list" id="ingredients"></ol>
+              </div>
+              <div class="tab-pane   fade" id="t-ins">
+                <ol class="num-list" id="instructions"></ol>
+              </div>
+              <div class="tab-pane fade" id="t-nut">
+                <div class="row g-3 text-center" id="nutrition">
+                  
+                </div>
+              </div>
+              <div class="tab-pane  fade" id="t-tip">
+                <ul class="mb-0 panel-1 " id="tips"></ul>
+              </div>
+            </div>
+            <hr />
+            <button
+              class="btn btn-lg text-white btn-orange rounded-3 mt-4 px-4"
+              id="btnNext"
+            >
+              <i class="fa-solid fa-arrows-rotate"></i>Try Another Recipe
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="drawer">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="drawerTitle"></h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+      <div class="offcanvas-body" id="drawerBody"></div>
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

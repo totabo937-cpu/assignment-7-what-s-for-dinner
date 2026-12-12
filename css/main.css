@@ -1,0 +1,152 @@
+.nav-icon {
+  color: #4a5565;
+  font-size: 1.5rem;
+}
+.nav-icon:hover {
+  color: #f54a00;
+}
+.img-nav {
+  object-fit: cover;
+  border-radius: 50%;
+  width: 100%;
+}
+section .content {
+  color: white;
+}
+
+section .right {
+  color: white;
+}
+button.nav-link {
+  color: gray;
+}
+@font-face {
+  font-family:"Inter-Medium" ;
+  src: url(../fonts/static/Inter_18pt-Medium.ttf);
+}
+button.nav-link:active {
+  color: #ff5c00;
+  border-bottom: 0.0625rem solid #ff5c00;
+  background-color: white;
+}
+:root {
+  --orange: #f4510b;
+}
+body {
+  background: #fff9ec;
+  color: #4b5563;
+  transition:
+    background 0.3s,
+    color 0.3s;
+    font-family:"Inter-Medium",sans-serif ;
+}
+h1,
+h2 {
+  color: #111827;
+}
+.logo {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #ff6a00, #ff2d3d);
+}
+.avatar {
+  width: 3.125rem;
+  height: 3.125rem;
+  border: 2px solid #f5a742;
+  background: #374151;
+}
+header .btn {
+  color: #374151;
+}
+.recipe-card {
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.recipe-img {
+  min-height: 320px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.recipe-img .img {
+  font-size: 7rem;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+.btn-soft {
+  width: 60px;
+  height: 60px;
+  background: #ffedd5;
+  color: #ff6a00;
+  border-radius: 1rem;
+}
+.btn-soft:hover {
+  background: #fed7aa;
+  color: #ff5c00;
+}
+.btn-orange {
+  background: linear-gradient(135deg, #ff6a00, #ff2d3d);
+  color: white;
+  transition: transform 1s;
+}
+.btn-orange:hover {
+  transform: scale(1.1);
+}
+.nav-link {
+  color: #ff5c00;
+  font-weight: 600;
+}
+.nav-link.active,
+.nav-link:hover {
+  color: #ff5c00;
+  border-bottom: 0.0625rem solid #ff5c00;
+}
+.panel {
+  background: #fff7ed;
+  border-radius: 1rem;
+}
+.num-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+ 
+}
+.panel-1{ 
+    border-left: .25rem solid #e79260 ;
+     background: #fff7ed;
+  border-radius: 1rem;
+  margin-bottom: .1875rem;
+}
+.num-list li {
+counter-increment: item;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.num-list li:last-child {
+  margin-bottom: 0;
+}
+.num-list li::before {
+  content: counter(item);
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ff6a00;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: grid;
+  place-items: center;
+}
+.stat {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+.stat strong {
+  display: block;
+  color: var(--orange);
+  font-size: 1.25rem;
+}
